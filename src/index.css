@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-forest: #0e3b2c;
+  --color-forest-deep: #082a1f;
+  --color-saffron: #f2951b;
+  --color-saffron-dark: #c96f00;
+  --color-ivory: #fbf5e9;
+  --color-charcoal: #1e2420;
+  --color-mint: #9bd3b4;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-ivory text-charcoal font-sans antialiased;
+  overflow-x: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility section { @apply py-20 sm:py-28; }
+@utility h2 { @apply font-display text-[2rem] leading-[1.05] font-extrabold tracking-tight sm:text-5xl; }
+@utility lede { @apply mt-4 max-w-2xl text-lg leading-relaxed text-charcoal/75; }
+@utility btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold
+      transition-[transform,background-color,box-shadow] duration-200 active:scale-[0.97] disabled:opacity-60 disabled:pointer-events-none;
+  }
+@utility btn-primary { @apply btn bg-saffron text-forest-deep hover:bg-[#ffa630] hover:shadow-[0_8px_24px_-8px_rgba(242,149,27,.7)]; }
+@utility btn-dark { @apply btn bg-forest text-ivory hover:bg-forest-deep; }
+@utility btn-ghost { @apply btn border-2 border-current hover:bg-white/10; }
+@utility field { @apply mt-1.5 block w-full rounded-xl border border-charcoal/20 bg-white px-4 py-3 text-base outline-none transition focus:border-forest focus:ring-2 focus:ring-forest/20; }
+@utility label { @apply block text-sm font-semibold text-charcoal; }
+
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 80% 30%, rgba(242, 149, 27, 0.28), transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, rgba(155, 211, 180, 0.18), transparent 70%);
+  background-size: 140% 140%;
+  animation: glow 18s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  to { background-position: 30% 20%, 70% 60%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow { animation: none; }
+}
+
+/* Image loading: shimmer skeleton, then a soft fade-in */
+.skeleton {
+  background: linear-gradient(100deg, rgb(14 59 44 / 0.06) 30%, rgb(14 59 44 / 0.14) 50%, rgb(14 59 44 / 0.06) 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+.img-in { animation: img-in 0.6s ease both; }
+@keyframes img-in { from { opacity: 0; filter: blur(10px); } }
+.spinner-dot { animation: dot 0.9s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes dot { to { transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .img-in, .spinner-dot { animation: none; }
+}
