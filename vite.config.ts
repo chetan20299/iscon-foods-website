@@ -22,6 +22,10 @@ function seoFiles(site: string): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const site = (loadEnv(mode, '.').VITE_SITE_URL || 'http://localhost:4173').replace(/\/$/, '')
-  return { plugins: [react(), tailwindcss(), seoFiles(site)] }
+  // On Vercel, fall back to the project's production URL until VITE_SITE_URL is set.
+  const env = loadEnv(mode, '.', '')
+  const vercel = env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
+  const site = (env.VITE_SITE_URL || vercel || 'http://localhost:4173').replace(/\/$/, '')
+  const siteUrlInHtml: Plugin = { name: 'site-url', transformIndexHtml: { order: 'pre', handler: (html) => html.split('%VITE_SITE_URL%').join(site) } }
+  return { plugins: [react(), tailwindcss(), seoFiles(site), siteUrlInHtml] }
 })
